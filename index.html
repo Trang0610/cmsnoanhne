@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc mừng sinh nhật Oanh 🐰🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sky-clouds" id="skyClouds" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+  </div>
+
+  <!-- Trình phát nhạc nền YouTube ẩn -->
+  <div style="position:fixed; left:-9999px; top:-9999px; width:220px; height:220px; pointer-events:none;" aria-hidden="true">
+    <div id="ytPlayer"></div>
+  </div>
+
+  <!-- ==================== MÀN 1: KHÓA MẬT MÃ ==================== -->
+  <section id="screen-lock" class="screen active">
+    <div class="lock-card">
+      <div class="lock-mascot">
+        <span class="bunny-avatar">🐰</span>
+        <span class="lock-badge" id="lockIcon">🔒</span>
+      </div>
+      <h1 class="main-title">Bí mật đêm sinh nhật </h1>
+      <p class="sub-title">Sinh nhật ai thì nhập pass đấy</p>
+
+      <div class="passcode-dots" id="passcodeDots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" class="key-btn" data-key="1">1</button>
+        <button type="button" class="key-btn" data-key="2">2</button>
+        <button type="button" class="key-btn" data-key="3">3</button>
+        <button type="button" class="key-btn" data-key="4">4</button>
+        <button type="button" class="key-btn" data-key="5">5</button>
+        <button type="button" class="key-btn" data-key="6">6</button>
+        <button type="button" class="key-btn" data-key="7">7</button>
+        <button type="button" class="key-btn" data-key="8">8</button>
+        <button type="button" class="key-btn" data-key="9">9</button>
+        <button type="button" class="key-btn key-hint" id="hintBtn" title="Điền nhanh mật khẩu">🐰</button>
+        <button type="button" class="key-btn" data-key="0">0</button>
+        <button type="button" class="key-btn key-del" id="delBtn">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MÀN 2: HỘP QUÀ & THIỆP ==================== -->
+  <section id="screen-gift" class="screen">
+    <div class="gift-stage">
+      <h2 class="gift-heading" id="giftHeading">Không có gì đâu đừng ấn </h2>
+      <p class="gift-sub" id="giftSub">Đọc thần chú để mở </p>
+
+      <div class="gift-box-wrapper" id="giftBoxBtn" role="button" tabindex="0">
+        <div class="gift-bunny">🐰</div>
+        <div class="gift-lid">
+          <div class="bow-left"></div>
+          <div class="bow-right"></div>
+          <div class="lid-ribbon"></div>
+        </div>
+        <div class="gift-base">
+          <div class="base-ribbon"></div>
+        </div>
+      </div>
+
+      <div class="greeting-card hidden" id="greetingCard">
+        <span class="card-heart">💖</span>
+        <p class="typewriter-text" id="typewriterText"></p>
+        <button type="button" class="primary-btn" id="enterIslandBtn">Tap it</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== THANH MENU CHUNG ==================== -->
+  <header class="top-bar hidden" id="topBar">
+    <div class="top-left">
+      <span class="island-pill">🐰 Đảo của Kim Oanh</span>
+      <button type="button" class="back-btn hidden" id="backToHubBtn">← Về đảo</button>
+    </div>
+
+    <div class="top-center">
+      <div class="marquee-track">
+        <span id="topWishTicker">Chúc bạn tôi tuổi mới luôn hạnh phúc và đón thật nhiều niềm vui( t biết là chơi với t m vui nhất rồi). Chúc bạn một tuổi mới bớt lo bớt nghĩ, nhiều tiền, nhiều tài, nhiều sức khỏe. </span>
+      </div>
+    </div>
+
+    <div class="top-right">
+      <button type="button" class="music-pill" id="musicToggleBtn">
+        <span id="musicStatusIcon">🎵</span>
+        <span class="music-label">Nhạc nền</span>
+      </button>
+      <span class="age-pill" id="ageBadge">21</span>
+    </div>
+  </header>
+
+  <!-- ==================== MÀN 3: BẢN ĐỒ 8 HÒN ĐẢO ==================== -->
+  <section id="screen-hub" class="screen">
+    <div class="hub-map">
+      <svg class="map-lines" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <line x1="500" y1="300" x2="170" y2="155" />
+        <line x1="500" y1="300" x2="385" y2="155" />
+        <line x1="500" y1="300" x2="615" y2="155" />
+        <line x1="500" y1="300" x2="830" y2="155" />
+        <line x1="500" y1="300" x2="170" y2="455" />
+        <line x1="500" y1="300" x2="385" y2="455" />
+        <line x1="500" y1="300" x2="615" y2="455" />
+        <line x1="500" y1="300" x2="830" y2="455" />
+      </svg>
+
+      <div class="hub-center-heart" id="hubCenterHeart">
+        <div class="heart-gift-icon">💝</div>
+        <span class="unlock-status" id="unlockCounter">Mở khóa: 0/8</span>
+      </div>
+
+      <button type="button" class="island-node" style="left: 17%; top: 26%;" data-island="bakery">
+        <div class="island-art">🎂</div>
+        <span class="island-tag">Lò bánh</span>
+      </button>
+
+      <button type="button" class="island-node" style="left: 38.5%; top: 26%;" data-island="garden">
+        <div class="island-art">🌷</div>
+        <span class="island-tag">Vườn hoa</span>
+      </button>
+
+      <button type="button" class="island-node" style="left: 61.5%; top: 26%;" data-island="mirror">
+        <div class="island-art">🪞</div>
+        <span class="island-tag">Gương thần</span>
+      </button>
+
+      <button type="button" class="island-node" style="left: 83%; top: 26%;" data-island="claw">
+        <div class="island-art">🧸</div>
+        <span class="island-tag">Máy gắp thú</span>
+      </button>
+
+      <button type="button" class="island-node" style="left: 17%; top: 75%;" data-island="playground">
+        <div class="island-art">🎡</div>
+        <span class="island-tag">Sân chơi</span>
+      </button>
+
+      <button type="button" class="island-node" style="left: 38.5%; top: 75%;" data-island="postoffice">
+        <div class="island-art">📮</div>
+        <span class="island-tag">Bưu điện</span>
+      </button>
+
+      <button type="button" class="island-node" style="left: 61.5%; top: 75%;" data-island="galaxy">
+        <div class="island-art">🪐</div>
+        <span class="island-tag">Thiên hà</span>
+      </button>
+
+      <button type="button" class="island-node" style="left: 83%; top: 75%;" data-island="observatory">
+        <div class="island-art">🔭</div>
+        <span class="island-tag">Đài thiên văn</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== MÀN 4: LÒ BÁNH ==================== -->
+  <section id="screen-bakery" class="screen">
+    <div class="night-wish-layer hidden" id="nightWishLayer">
+      <div class="star-field" id="starField"></div>
+      <div class="floating-bunny">🐰</div>
+      <h2 class="night-title" id="nightTitle">Viết điều ước đê</h2>
+      <p class="night-sub" id="nightSub">Ước đi để còn cho trời cho ông thực hiện kkkk</p>
+
+      <div class="wish-form" id="wishForm">
+        <input type="text" id="wishInput" placeholder="Nhập điều ước tuổi 21..." maxlength="60" />
+        <button type="button" class="lantern-btn" id="releaseLanternBtn">🏮 Thả lên trời</button>
+      </div>
+
+      <div class="lantern-container" id="lanternContainer"></div>
+
+      <div class="wish-done-box hidden" id="wishDoneBox">
+        <p class="wish-promise">Cầu được ước thấy nhớ </p>
+        <button type="button" class="primary-btn" id="goToCutBtn">Cắt bánh cho t ăn </button>
+      </div>
+    </div>
+
+    <div class="bakery-container">
+      <h2 class="section-title" id="bakeryTitle">Lò bánh của Oanh</h2>
+
+      <div class="bakery-tabs">
+        <button type="button" class="tab-btn active" data-tab="candles">🕯️ Thổi nến & ước</button>
+        <button type="button" class="tab-btn" data-tab="cut">🔪 Cắt bánh</button>
+      </div>
+
+      <div class="cake-stage" id="cakeStage">
+        <div class="candles-row" id="candlesRow"></div>
+
+        <div class="cake-body" id="cakeBody">
+          <div class="cake-half cake-left">
+            <div class="cake-tier top-tier"><div class="drip"></div></div>
+            <div class="cake-tier bottom-tier"><div class="drip"></div></div>
+          </div>
+          <div class="cake-half cake-right">
+            <div class="cake-tier top-tier"><div class="drip"></div></div>
+            <div class="cake-tier bottom-tier"><div class="drip"></div></div>
+          </div>
+
+          <div class="cake-secret-gift hidden" id="cakeSecretGift">
+            <div class="secret-badge">🎁 Có quà trong bánh nè!</div>
+            <p class="secret-message" id="cakeSecretText">Chúc Kim Oanh tuổi 21 rực rỡ và luôn có thật nhìu người bên cạnh iu thưn</p>
+          </div>
+        </div>
+
+        <div class="cake-knife hidden" id="cakeKnife" title="Kéo dao xuống qua bánh để cắt">🔪</div>
+      </div>
+
+      <div class="bakery-controls" id="candleControls">
+        <p class="candle-counter" id="candleCounterText">Còn 21 ngọn nến</p>
+        <div class="control-row">
+          <button type="button" class="mic-btn" id="micBlowBtn">🎙️ Bật mic để thổi nến</button>
+          <button type="button" class="hold-btn" id="holdBlowBtn">Nhấn giữ chuột ở đây nhé</button>
+        </div>
+      </div>
+
+      <div class="bakery-controls hidden" id="cutControls">
+        <p class="candle-counter" id="cutHintText">Kéo con dao từ trên xuống, cắt ngang con bánh</p>
+        <button type="button" class="hold-btn hidden" id="resetCakeBtn">Làm lại bánh mới</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MÀN 5: THIÊN HÀ KỶ NIỆM 3D ==================== -->
+  <section id="screen-galaxy" class="screen">
+    <canvas id="galaxyCanvas"></canvas>
+
+    <div class="galaxy-hud">
+      <h2 class="galaxy-title">Thiên hà kỷ niệm</h2>
+      <p class="galaxy-hint">Kéo để xoay · Cuộn để thu phóng · Bấm vào mỗi tấm ảnh</p>
+
+      <div class="galaxy-morph-bar">
+        <button type="button" class="morph-btn active" data-shape="galaxy">🌌 Thiên hà</button>
+        <button type="button" class="morph-btn" data-shape="flower">🌸 Bông hoa</button>
+        <button type="button" class="morph-btn" data-shape="bunny">🐰 Thỏ ngố</button>
+        <button type="button" class="morph-btn" data-shape="age">✨ Tuổi 21</button>
+      </div>
+
+      <p class="galaxy-caption" id="galaxyMorphCaption"></p>
+    </div>
+
+    <div class="polaroid-modal hidden" id="polaroidModal">
+      <div class="polaroid-card">
+        <button type="button" class="close-modal" id="closePolaroidBtn">✕</button>
+        <img id="polaroidImg" src="" alt="Kỷ niệm" />
+        <div class="polaroid-date" id="polaroidDate">12.12.2026</div>
+        <div class="polaroid-text" id="polaroidCaption">Đỉnh đấy 💖</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal mini cho 6 đảo còn lại -->
+  <div class="mini-island-modal hidden" id="miniIslandModal">
+    <div class="mini-modal-card">
+      <button type="button" class="close-modal" id="closeMiniModalBtn">✕</button>
+      <div class="mini-icon" id="miniIslandIcon">🌷</div>
+      <h3 id="miniIslandTitle">Vườn hoa</h3>
+      <p id="miniIslandBody">Chúc m thật nhiều điều tốt đẹp, đừng quá tạo áp lực cho mình bởi vì m đã luôn cố gắng rùi</p>
+      <button type="button" class="primary-btn" id="miniIslandActionBtn">Nhận quà đảo này ✨</button>
+    </div>
+  </div>
+
+  <script src="galaxy.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
